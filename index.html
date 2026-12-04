@@ -11,6 +11,16 @@
     <p class="etiqueta">kit de segurança digital</p>
     <h1>Cofre</h1>
     <p class="autoria">Feito por João Guilherme Pereira Aquino</p>
+    <section class="ferramenta">
+      <h2>Essa senha já vazou?</h2>
+      <p class="explica">Calcula o SHA-1 da senha aqui no navegador e envia à API só os 5 primeiros caracteres do hash (k-anonimato). Use uma senha de exemplo.</p>
+      <input id="vazou-senha" type="password" placeholder="Digite uma senha de exemplo" autocomplete="off">
+      <button id="vazou-botao" type="button">Verificar</button>
+      <p id="vazou-resultado" class="resultado"></p>
+      <p id="vazou-detalhe" class="explica"></p>
+    </section>
+    <script src="vazou.js"></script>
+
     <p class="resumo">Ferramentas que rodam no seu navegador.</p>
   </header>
 
