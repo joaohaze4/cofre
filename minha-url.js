@@ -29,6 +29,26 @@ function usaIP(url) {
   return ipv4.test(url.hostname) || url.hostname.startsWith("[");
 }
 
+// Sinal 3: tem "@" antes do nome do site, como https://meubanco.com.br@site-x.net
+// O navegador trata o que vem antes do @ como "usuário" e vai para o que vem depois.
+// Um @ no caminho (ex.: site.com/@fulano) é normal e não conta.
+function temArroba(url) {
+  return url.username !== "" || url.password !== "";
+}
+
+// Sinal 4: subdomínios demais, como meubanco.com.br.login-seguro.xyz
+// O domínio se lê da direita para a esquerda; o resto é só enfeite de quem é dono do domínio.
+// Mais de 4 partes separadas por ponto já é estranho.
+function muitosSubdominios(url) {
+  return url.hostname.split(".").length > 4;
+}
+
+// Sinal 5: letras disfarçadas (Punycode).
+// O navegador converte letras de outros alfabetos, como o "а" cirílico, para "xn--".
+function temPunycode(url) {
+  return url.hostname.split(".").some((parte) => parte.startsWith("xn--"));
+}
+
 // Junta os alertas encontrados em uma lista de frases.
 function analisarUrl(url) {
   const alertas = [];
@@ -37,6 +57,15 @@ function analisarUrl(url) {
   }
   if (usaIP(url)) {
     alertas.push("Usa um IP no lugar do nome do site. Site sério quase nunca faz isso.");
+  }
+  if (temArroba(url)) {
+    alertas.push("Tem @ antes do site: tudo antes do @ é ignorado e o destino real é " + url.hostname + ".");
+  }
+  if (muitosSubdominios(url)) {
+    alertas.push("Tem subdomínios demais. Leia da direita para a esquerda: o domínio de verdade está no final.");
+  }
+  if (temPunycode(url)) {
+    alertas.push("Tem xn-- no endereço: pode ser uma letra de outro alfabeto imitando uma letra comum.");
   }
   return alertas;
 }
